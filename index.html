@@ -1,0 +1,17 @@
+<!DOCTYPE html>
+<meta charset="utf-8">
+<title>Open in Zotero</title>
+<p id="msg">Opening in Zotero…</p>
+<script>
+const p = new URLSearchParams(location.search);
+const key = p.get("key");
+const lib = p.get("lib") || "library";
+const msg = document.getElementById("msg");
+if (/^[A-Z0-9]{8}$/.test(key) && /^(library|groups\/\d+)$/.test(lib)) {
+  const uri = `zotero://select/${lib}/items/${key}`;
+  location.href = uri;
+  msg.innerHTML = `If Zotero didn't open, <a href="${uri}">click here</a>.`;
+} else {
+  msg.textContent = "Invalid link.";
+}
+</script>
