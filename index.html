@@ -6,9 +6,14 @@
 const p = new URLSearchParams(location.search);
 const key = p.get("key");
 const lib = p.get("lib") || "library";
+const action = p.get("action") || "select";
 const msg = document.getElementById("msg");
-if (/^[A-Z0-9]{8}$/.test(key) && /^(library|groups\/\d+)$/.test(lib)) {
-  const uri = `zotero://select/${lib}/items/${key}`;
+if (
+  /^[A-Z0-9]{8}$/.test(key) &&
+  /^(library|groups\/\d+)$/.test(lib) &&
+  /^(select|open-pdf)$/.test(action)
+) {
+  const uri = `zotero://${action}/${lib}/items/${key}`;
   location.href = uri;
   msg.innerHTML = `If Zotero didn't open, <a href="${uri}">click here</a>.`;
 } else {
